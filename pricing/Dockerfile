@@ -1,4 +1,4 @@
-FROM golang:1.24.2-alpine3.21 AS build
+FROM golang:1.26.5-alpine3.24 AS build
 WORKDIR /build
 COPY go.mod go.sum ./
 RUN go mod download
@@ -7,7 +7,7 @@ COPY cmd/ cmd/
 RUN go build ./cmd/pricing
 
 
-FROM alpine:3.21.3
+FROM alpine:3.24.1
 RUN apk add curl python3
 RUN adduser -D app \
     && mkdir -p /config/scripts
