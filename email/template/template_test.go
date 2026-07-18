@@ -23,8 +23,7 @@ func TestTemplate(t *testing.T) {
 
 	expected := `Subject: Test Subject
 
-Data: Test
-`
+Data: Test`
 
 	if res.Text != expected {
 		t.Fatalf("expected %s, got %s", expected, res.Text)
@@ -49,7 +48,7 @@ func TestAttachmentInline(t *testing.T) {
 	}
 	res := env.Render("test_inline", input)
 
-	expected := "Attachment: 1\n"
+	expected := "Attachment: 1"
 
 	if res.Text != expected {
 		t.Fatalf("expected %s, got %s", expected, res.Text)
