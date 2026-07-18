@@ -12,6 +12,7 @@ from oes.utils import setup_logging
 from oes.utils.sanic import setup_app
 from sanic import Sanic
 from sanic.worker.manager import WorkerManager
+from sanic_ext import Extend
 
 WorkerManager.THRESHOLD = 1200  # type: ignore
 
@@ -31,6 +32,9 @@ def create_app():
     """Main app."""
     app = Sanic("Interview", configure_logging=False)
     app.config.PROXIES_COUNT = 1
+
+    Extend(app)
+
     config = get_config()
     setup_logging()
 

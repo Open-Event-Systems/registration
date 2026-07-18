@@ -29,6 +29,7 @@ uvloop = "^0.22.1"
 hypercorn = "^0.16.0"
 typing-extensions = "^4.12.2"
 httpx = "^0.27.0"
+pydantic = "^2.13.4"  # Temp fix for https://github.com/sanic-org/sanic-ext/issues/287
 
 
 [tool.poetry.group.dev.dependencies]

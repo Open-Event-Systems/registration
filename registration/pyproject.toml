@@ -28,6 +28,7 @@ oes-utils = { git = "https://github.com/Open-Event-Systems/registration", subdir
 httpx = "^0.27.0"
 aio-pika = "^9.4.2"
 nanoid = "^2.0.0"
+pydantic = "^2.13.4"  # Temp fix for https://github.com/sanic-org/sanic-ext/issues/287
 
 
 [tool.poetry.group.dev.dependencies]

@@ -23,6 +23,7 @@ sanic = {version = "^25.3.0", extras = ["ext"]}
 uvloop = "^0.22.1"
 httpx = "^0.27.0"
 redis = "^5.0.4"
+pydantic = "^2.13.4"  # Temp fix for https://github.com/sanic-org/sanic-ext/issues/287
 
 
 [tool.poetry.group.dev.dependencies]
