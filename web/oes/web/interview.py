@@ -5,9 +5,9 @@ from datetime import datetime
 from typing import Any
 
 import httpx
-import orjson
+import json
 from attrs import field, frozen
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.utils.mapping import merge_mapping
 from oes.web.config import Config
 from oes.web.registration import Registration, generate_registration_id
@@ -78,7 +78,7 @@ class InterviewService:
         if proto:
             headers["X-Forwarded-Proto"] = proto
 
-        body_bytes = orjson.dumps(body)
+        body_bytes = json.dumps(body)
         res = await self.client.post(
             url,
             content=body_bytes,

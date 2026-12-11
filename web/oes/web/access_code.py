@@ -5,7 +5,7 @@ from datetime import datetime
 
 import httpx
 from attrs import field, frozen
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.web.config import Config
 from oes.web.types import JSON
 

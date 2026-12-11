@@ -9,7 +9,7 @@ import nanoid
 from apimatic_core.http.response.api_response import ApiResponse
 from cattrs import BaseValidationError, Converter, override
 from cattrs.gen import make_dict_unstructure_fn
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from loguru import logger
 from oes.payment.currency import format_currency
 from oes.payment.payment import (

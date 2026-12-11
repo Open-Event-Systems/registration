@@ -10,7 +10,7 @@ import jwt
 from attrs import frozen
 from cattrs import BaseValidationError, override
 from cattrs.gen import make_dict_structure_fn, make_dict_unstructure_fn
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.auth.auth import Authorization, Scopes
 from oes.auth.orm import Base
 from oes.utils.orm import Repo

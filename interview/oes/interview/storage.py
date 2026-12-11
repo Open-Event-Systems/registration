@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from datetime import datetime
 from typing import Any
 
-import orjson
+import json
 from cattrs import Converter
 from immutabledict import immutabledict
 from oes.interview.interview.interview import InterviewContext
@@ -97,7 +97,7 @@ class StorageService:
 
 
 def _to_bytes(obj: Mapping[str, Any]) -> tuple[str, bytes]:
-    bytes_ = orjson.dumps(obj, default=_default)
+    bytes_ = json.dumps(obj, default=_default)
     h = hashlib.md5(bytes_, usedforsecurity=False)
     hash_ = base64.urlsafe_b64encode(h.digest()).decode().replace("=", "")
 
@@ -115,4 +115,4 @@ def _default(obj):
 
 def _from_bytes(b: bytes) -> Mapping[str, Any]:
     decompressed = gzip.decompress(b)
-    return orjson.loads(decompressed)
+    return json.loads(decompressed)
