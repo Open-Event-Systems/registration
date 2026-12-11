@@ -3,7 +3,7 @@
 from typing import AsyncContextManager
 
 from cattrs import Converter
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.utils.orm import get_session, set_session_factory
 from oes.utils.request import CattrsBody
 from sanic import HTTPResponse, Request, Sanic
