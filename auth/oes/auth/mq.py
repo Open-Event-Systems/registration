@@ -40,7 +40,7 @@ class MQService:
 
     async def publish(self, body: Mapping[str, Any]):
         msg = aio_pika.Message(
-            json.dumps(body), delivery_mode=aio_pika.DeliveryMode.PERSISTENT
+            json.dumps(body).encode(), delivery_mode=aio_pika.DeliveryMode.PERSISTENT
         )
         await self.exchange.publish(msg, "email.auth")
 
