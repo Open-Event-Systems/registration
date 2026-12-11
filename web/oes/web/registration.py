@@ -5,7 +5,7 @@ from typing import Any, Literal, cast
 
 import httpx
 import nanoid
-import orjson
+import json
 from attrs import frozen
 from oes.utils.logic import evaluate
 from oes.web.config import AdminInterviewOption, Config
@@ -229,7 +229,7 @@ class RegistrationService:
             "changes": [dict(r) for r in registrations],
             "access_codes": access_codes or {},
         }
-        req_json = orjson.dumps(body)
+        req_json = json.dumps(body)
         res = await self.client.post(
             f"{self.config.registration_service_url}/events"
             f"/{event_id}/batch-change/check",
@@ -264,7 +264,7 @@ class RegistrationService:
             "payment_body": payment_body,
             "access_codes": access_codes or {},
         }
-        req_json = orjson.dumps(req_body)
+        req_json = json.dumps(req_body)
 
         res = await self.client.post(
             f"{self.config.registration_service_url}/events"

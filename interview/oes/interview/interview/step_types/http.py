@@ -1,7 +1,7 @@
 """HTTP request step."""
 
 from attrs import frozen
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from httpx import AsyncClient
 from oes.interview.interview.interview import InterviewContext
 from oes.interview.interview.update import UpdateResult
@@ -44,7 +44,7 @@ class HTTPRequestStep:
             "data": context.state.data,
             "context": context.state.context,
         }
-        body_bytes = _converter.dumps(body)
+        body_bytes = _converter.dumps(body).encode()
         return body_bytes
 
 

@@ -2,7 +2,7 @@ import os
 
 import pytest
 import pytest_asyncio
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.interview.input.field_types.text import TextFieldTemplate
 from oes.interview.input.question import QuestionTemplate
 from oes.interview.interview.interview import make_interview_context

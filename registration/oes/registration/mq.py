@@ -8,7 +8,7 @@ from contextlib import suppress
 from typing import TYPE_CHECKING, Any
 
 import aio_pika
-import orjson
+import json
 from cattrs import Converter
 from loguru import logger
 from oes.registration.config import Config
@@ -58,7 +58,7 @@ class MQService:
     async def publish(self, key: str, body: Mapping[str, Any]):
         """Publish a message."""
         msg = aio_pika.Message(
-            orjson.dumps(body), delivery_mode=aio_pika.DeliveryMode.PERSISTENT
+            json.dumps(body), delivery_mode=aio_pika.DeliveryMode.PERSISTENT
         )
         await self._ready.wait()
         await self.exchange.publish(msg, key)

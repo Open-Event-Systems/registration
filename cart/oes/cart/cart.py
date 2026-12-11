@@ -9,9 +9,9 @@ from datetime import datetime
 from typing import Any
 
 import httpx
-import orjson
+import json
 from attrs import define, field
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.cart.config import Config
 from oes.cart.orm import Base
 from oes.utils.orm import JSON, Repo
@@ -64,7 +64,7 @@ class Cart:
             self.event_id, self.meta, sorted(self.registrations, key=lambda r: r.id)
         )
         as_dict = _converter.unstructure(reg_sorted)
-        data = orjson.dumps(as_dict, option=orjson.OPT_SORT_KEYS)
+        data = json.dumps(as_dict, sort_keys=True).encode()
 
         h = hashlib.md5(usedforsecurity=False)
         h.update(version.encode())

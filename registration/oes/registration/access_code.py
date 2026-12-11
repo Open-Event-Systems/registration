@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Any
 
 from attrs import field, frozen
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.registration.orm import Base
 from oes.utils.orm import JSON, AsyncSession, Repo
 from sqlalchemy import String, select

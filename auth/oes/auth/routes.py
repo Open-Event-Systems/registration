@@ -3,7 +3,7 @@
 import re
 from datetime import datetime
 
-import orjson
+import json
 from attrs import frozen
 from email_validator import EmailNotValidError, validate_email
 from oes.auth.auth import AuthRepo, AuthService, Scope
@@ -349,7 +349,7 @@ def _make_token_response(
             f"{refresh_token.auth_id}-{refresh_token.token}" if refresh_token else None
         ),
     }
-    return HTTPResponse(orjson.dumps(resp_data), content_type="application/json")
+    return HTTPResponse(json.dumps(resp_data), content_type="application/json")
 
 
 @routes.get("/_healthcheck")
