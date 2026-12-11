@@ -4,7 +4,7 @@ from collections.abc import Iterator, Mapping, Sequence
 from datetime import datetime
 from typing import Any
 
-import orjson
+import json
 from attrs import frozen
 from httpx import AsyncClient
 from loguru import logger
@@ -409,7 +409,7 @@ async def _apply_cart_change(
         "access_codes": access_codes or {},
         "payment_url": f"{payment_service_url}/payments/{payment_id}/update",
     }
-    req_json = orjson.dumps(req_body)
+    req_json = json.dumps(req_body)
 
     res = await httpx_client.post(
         f"{registration_service_url}/events" f"/{event_id}/batch-change/apply",

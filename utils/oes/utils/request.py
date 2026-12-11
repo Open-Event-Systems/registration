@@ -2,7 +2,7 @@
 
 from typing import Type, TypeVar
 
-import orjson
+import json
 from cattrs import BaseValidationError, Converter
 from loguru import logger
 from sanic import BadRequest, NotFound, Request, SanicException
@@ -27,11 +27,11 @@ class CattrsBody:
         if not self.request.body:
             raise BadRequest
         try:
-            json = orjson.loads(self.request.body)
+            json_ = json.loads(self.request.body)
         except ValueError:
             raise BadRequest
         try:
-            return self.converter.structure(json, structure_as)
+            return self.converter.structure(json_, structure_as)
         except BaseValidationError as exc:
             logger.opt(exception=exc).debug(f"Invalid body: {exc}")
             raise SanicException("Invalid body", status_code=422) from exc

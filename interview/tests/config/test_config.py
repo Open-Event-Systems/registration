@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 from cattrs import Converter
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.interview.config.config import load_config_file
 from oes.interview.serialization import configure_converter
 

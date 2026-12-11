@@ -7,13 +7,12 @@ packages = [{ include = "oes" }]
 
 [tool.poetry.dependencies]
 python = "^3.10"
-oes-utils = { git = "https://github.com/Open-Event-Systems/registration", subdirectory = "utils", rev = "657cb63d91b49c3af1a36a32a5f1d86dd8b7162f", extras = [
+oes-utils = { git = "https://github.com/Open-Event-Systems/registration", subdirectory = "utils", rev = "226137e93da8fdf9c25dea5d15b6b907d4695a2f", extras = [
     "typed-settings",
     "sanic",
     "sqlalchemy",
 ] }
 sqlalchemy = { extras = ["asyncio"], version = "^2.0.29" }
-orjson = "^3.10.1"
 attrs = "^25.3.0"
 cattrs = "^25.1.1"
 alembic = "^1.13.1"

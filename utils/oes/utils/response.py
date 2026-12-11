@@ -5,7 +5,7 @@ import types
 from collections.abc import Awaitable, Callable, Coroutine
 from typing import Any, ParamSpec, Type, overload
 
-from cattrs.preconf.orjson import OrjsonConverter, make_converter
+from cattrs.preconf.json import JsonConverter, make_converter
 from sanic import HTTPResponse
 
 __all__ = [
@@ -18,7 +18,7 @@ _P = ParamSpec("_P")
 class ResponseConverter:
     """A tool to convert handler return values into HTTP responses."""
 
-    converter: OrjsonConverter
+    converter: JsonConverter
     """The :class:`Converter` used."""
 
     json_default: Callable[[Any], Any] | None
@@ -26,7 +26,7 @@ class ResponseConverter:
 
     def __init__(
         self,
-        converter: OrjsonConverter | None = None,
+        converter: JsonConverter | None = None,
         json_default: Callable[[Any], Any] | None = None,
     ):
         self.converter = converter or make_converter()

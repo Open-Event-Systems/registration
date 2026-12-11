@@ -40,7 +40,7 @@ async def test_http_step(context: InterviewContext, mock_client: AsyncClient):
     )
     mock_client.post.assert_called_with(  # type: ignore
         "test",
-        content=b'{"data":{"a":{"b":"c"}},"context":{"c":true}}',
+        content=b'{"data": {"a": {"b": "c"}}, "context": {"c": true}}',
         headers={"Content-Type": "application/json"},
     )
 

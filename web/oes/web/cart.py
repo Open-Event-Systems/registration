@@ -4,9 +4,9 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 import httpx
-import orjson
+import json
 from attrs import field, frozen
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.web.config import Config
 from oes.web.registration import Registration
 from oes.web.types import JSON
@@ -52,7 +52,7 @@ class CartService:
     ) -> Mapping[str, Any]:
         """Add a registration to a cart."""
         body = {"registrations": _converter.unstructure(cart_registrations)}
-        body_bytes = orjson.dumps(body)
+        body_bytes = json.dumps(body)
         res = await self.client.post(
             f"{self.config.cart_service_url}/carts/{cart_id}/registrations",
             content=body_bytes,

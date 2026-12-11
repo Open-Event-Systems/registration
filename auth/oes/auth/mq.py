@@ -3,10 +3,10 @@
 import asyncio
 from collections.abc import Mapping
 from contextlib import suppress
+import json
 from typing import Any
 
 import aio_pika
-import orjson
 from loguru import logger
 from oes.auth.config import Config
 
@@ -40,7 +40,7 @@ class MQService:
 
     async def publish(self, body: Mapping[str, Any]):
         msg = aio_pika.Message(
-            orjson.dumps(body), delivery_mode=aio_pika.DeliveryMode.PERSISTENT
+            json.dumps(body), delivery_mode=aio_pika.DeliveryMode.PERSISTENT
         )
         await self.exchange.publish(msg, "email.auth")
 

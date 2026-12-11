@@ -1,7 +1,7 @@
 import jinja2
 import pytest
 from cattrs import Converter
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.utils.template import (
     Expression,
     Template,

@@ -23,7 +23,7 @@ def test_hash():
     )
 
     hash_ = cart.get_id("0.1.0")
-    assert hash_ == "couM12APbZ6jBurSGsqUxg"
+    assert hash_ == "iEPuCC-cMHyWXjupLFPPSw"
 
 
 def test_hash_any_order():

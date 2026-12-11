@@ -3,7 +3,7 @@
 import os
 import sys
 
-from cattrs.preconf.orjson import make_converter
+from cattrs.preconf.json import make_converter
 from oes.interview.config.config import get_config, load_config_file
 from oes.interview.serialization import configure_converter
 from oes.interview.server.routes import response_converter, routes
