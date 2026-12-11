@@ -409,7 +409,7 @@ async def _apply_cart_change(
         "access_codes": access_codes or {},
         "payment_url": f"{payment_service_url}/payments/{payment_id}/update",
     }
-    req_json = json.dumps(req_body)
+    req_json = json.dumps(req_body).encode()
 
     res = await httpx_client.post(
         f"{registration_service_url}/events" f"/{event_id}/batch-change/apply",
