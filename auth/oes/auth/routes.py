@@ -16,7 +16,7 @@ from oes.auth.service import AccessTokenService, RefreshTokenService
 from oes.auth.token import AccessToken, RefreshToken, RefreshTokenRepo, TokenError
 from oes.utils.orm import transaction
 from oes.utils.request import CattrsBody
-from sanic import Blueprint, Forbidden, HTTPResponse, Request, Unauthorized, json
+from sanic import Blueprint, Forbidden, HTTPResponse, Request, Unauthorized, json as json_resp
 from sanic.compat import Header
 from sanic.exceptions import HTTPException, NotFound
 from sanic.request import RequestParameters
@@ -116,7 +116,7 @@ async def read_info(request: Request, auth_service: AccessTokenService) -> HTTPR
     if token is None:
         raise Unauthorized(headers={"WWW-Authenticate": 'Bearer realm="OES"'})
 
-    return json(
+    return json_resp(
         {
             "account_id": token.sub,
             "email": token.email,
@@ -257,7 +257,7 @@ async def check_device_auth(
 
     res = await device_auth_service.check_auth(token.sub, req.user_code)
     if res is not None:
-        return json(
+        return json_resp(
             {
                 "roles": {
                     r: {"title": cfg.title, "scope": list(cfg.scope)}
@@ -296,7 +296,7 @@ async def _start_device_auth(
     """Start device auth."""
     async with transaction():
         auth = await service.create_auth()
-    return json(
+    return json_resp(
         {
             "user_code": auth.user_code,
             "device_code": auth.device_code,
@@ -316,9 +316,9 @@ async def _complete_device_auth(
         res = await service.complete_auth(device_code)
 
     if res is None:
-        return json({"error": "access_denied"}, status=400)
+        return json_resp({"error": "access_denied"}, status=400)
     elif res is False:
-        return json({"error": "authorization_pending"}, status=400)
+        return json_resp({"error": "authorization_pending"}, status=400)
     else:
         access_token = res.make_access_token()
         return _make_token_response(access_token, res, config)
@@ -349,7 +349,7 @@ def _make_token_response(
             f"{refresh_token.auth_id}-{refresh_token.token}" if refresh_token else None
         ),
     }
-    return HTTPResponse(json.dumps(resp_data), content_type="application/json")
+    return HTTPResponse(json.dumps(resp_data).encode(), content_type="application/json")
 
 
 @routes.get("/_healthcheck")

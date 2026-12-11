@@ -97,7 +97,7 @@ class StorageService:
 
 
 def _to_bytes(obj: Mapping[str, Any]) -> tuple[str, bytes]:
-    bytes_ = json.dumps(obj, default=_default)
+    bytes_ = json.dumps(obj, default=_default).encode()
     h = hashlib.md5(bytes_, usedforsecurity=False)
     hash_ = base64.urlsafe_b64encode(h.digest()).decode().replace("=", "")
 

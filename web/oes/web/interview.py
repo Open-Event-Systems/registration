@@ -5,7 +5,6 @@ from datetime import datetime
 from typing import Any
 
 import httpx
-import json
 from attrs import field, frozen
 from cattrs.preconf.json import make_converter
 from oes.utils.mapping import merge_mapping
@@ -78,7 +77,7 @@ class InterviewService:
         if proto:
             headers["X-Forwarded-Proto"] = proto
 
-        body_bytes = json.dumps(body)
+        body_bytes = _converter.dumps(body).encode()
         res = await self.client.post(
             url,
             content=body_bytes,
