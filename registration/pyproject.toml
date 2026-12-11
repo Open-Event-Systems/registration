@@ -19,7 +19,7 @@ sanic = {version = "^25.3.0", extras = ["ext"]}
 loguru = "^0.7.2"
 typed-settings = {extras = ["attrs", "cattrs"], version = "^24.2.0"}
 ruamel-yaml = "^0.18.6"
-oes-utils = { git = "https://github.com/Open-Event-Systems/registration", subdirectory = "utils", rev = "226137e93da8fdf9c25dea5d15b6b907d4695a2f", extras = [
+oes-utils = { git = "https://github.com/Open-Event-Systems/registration", subdirectory = "utils", rev = "b8a5536ad5256b981014624be4475650de10e5fe", extras = [
     "typed-settings",
     "sanic",
     "sqlalchemy",

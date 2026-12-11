@@ -7,7 +7,7 @@ packages = [{ include = "oes" }]
 
 [tool.poetry.dependencies]
 python = "^3.10"
-oes-utils = {git = "https://github.com/Open-Event-Systems/registration", subdirectory = "utils", rev = "226137e93da8fdf9c25dea5d15b6b907d4695a2f", extras = [
+oes-utils = {git = "https://github.com/Open-Event-Systems/registration", subdirectory = "utils", rev = "b8a5536ad5256b981014624be4475650de10e5fe", extras = [
     "typed-settings",
     "sanic",
     "sqlalchemy",

@@ -1,4 +1,4 @@
-FROM python:3.14.6-alpine3.24 AS base
+FROM python:3.14.11-alpine3.25 AS base
 
 
 FROM base AS build-base
