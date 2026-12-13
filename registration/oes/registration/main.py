@@ -13,6 +13,7 @@ from oes.registration.registration import RegistrationService
 from oes.utils.sanic import setup_app, setup_database
 from sanic import Sanic
 from sanic.worker.manager import WorkerManager
+from sanic_ext import Extend
 
 WorkerManager.THRESHOLD = 1200  # type: ignore
 
@@ -45,6 +46,9 @@ def create_app() -> Sanic:
 
     app = Sanic("Registration", configure_logging=False)
     app.config.PROXIES_COUNT = 1
+
+    Extend(app)
+
     setup_app(app, config, common.response_converter.converter)
     setup_database(app, config.db_url)
     configure_converter(common.response_converter.converter)

@@ -11,6 +11,7 @@ from oes.web.config import get_config
 from oes.web.routes.common import response_converter
 from sanic import Sanic
 from sanic.worker.manager import WorkerManager
+from sanic_ext import Extend
 
 WorkerManager.THRESHOLD = 1200  # type: ignore
 
@@ -39,6 +40,9 @@ def create_app() -> Sanic:
     config = get_config()
     app = Sanic("Web", configure_logging=False)
     app.config.PROXIES_COUNT = 1
+
+    Extend(app)
+
     setup_logging()
 
     configure_converter(response_converter.converter)

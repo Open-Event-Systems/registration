@@ -12,6 +12,7 @@ from oes.utils import configure_converter
 from oes.utils.sanic import setup_app, setup_database
 from sanic import Sanic
 from sanic.worker.manager import WorkerManager
+from sanic_ext import Extend
 
 WorkerManager.THRESHOLD = 1200  # type: ignore
 
@@ -34,6 +35,8 @@ def create_app() -> Sanic:
     config = get_config()
     app = Sanic("Payment", configure_logging=False)
     app.config.PROXIES_COUNT = 1
+
+    Extend(app)
 
     configure_converter(response_converter.converter)
 

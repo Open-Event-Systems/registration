@@ -20,6 +20,7 @@ from oes.utils.sanic import setup_app, setup_database
 from redis.asyncio import Redis
 from sanic import Request, Sanic
 from sanic.worker.manager import WorkerManager
+from sanic_ext import Extend
 
 WorkerManager.THRESHOLD = 1200  # type: ignore
 
@@ -42,6 +43,8 @@ def create_app() -> Sanic:
     config = get_config()
     app = Sanic("Cart", configure_logging=False)
     app.config.PROXIES_COUNT = 1
+
+    Extend(app)
 
     configure_converter(response_converter.converter)
     response_converter.converter.register_unstructure_hook(
